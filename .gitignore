@@ -1,0 +1,9 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Claude Code local settings
+**/.claude/settings.local.json
+
+# Generated test artifact (recreated by running pm04/ex3)
+提出用/pm04/ex3/new_archive.txt
