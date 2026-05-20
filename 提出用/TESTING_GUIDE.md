@@ -7,6 +7,8 @@
 > - `pm00` の各 exercise は **関数のみ**（`main` 無し）。PDF の指示どおり `main.py` ヘルパー、
 >   または `python3 -c "..."` でインポートして呼び出す。
 > - `pm01`〜`pm05` は `if __name__ == "__main__":` を持つので `python3 ファイル名.py` で実行。
+> - `pm06` は `exN/` 階層を持たず、`pm06/` 直下にすべての `ft_*.py` とパッケージを配置。
+>   `pm06/` ディレクトリで `python3 ft_xxx.py` で実行。
 > - PDF の例は macOS/Linux 想定。ファイルアクセス系（`pm04`）の `errno` 表記は OS で異なる
 >   （該当箇所に注記）。
 
@@ -860,6 +862,111 @@ Log Processor: total 4 items processed, remaining 0 on processor
 
 ---
 
+## pm06 - The Codex（Mastering Python's Import Mysteries）
+
+**学習目的**: Python の import 機構 — パッケージ初期化 (`__init__.py`)、絶対 vs 相対 import、
+モジュールが公開する API、循環依存の回避
+
+`pm06/` には `exN/` 階層が無く、PDF 指定のツリーをそのままルート直下に配置:
+
+```
+提出用/pm06/
+├── alchemy/                       ← パッケージ
+│   ├── __init__.py                ← 公開 API (create_air, strength_potion, heal, lead_to_gold)
+│   ├── elements.py                ← create_earth, create_air
+│   ├── potions.py                 ← healing_potion, strength_potion
+│   ├── transmutation/
+│   │   ├── __init__.py            ← lead_to_gold を公開
+│   │   └── recipes.py             ← 絶対 import + 相対 import を両方使用
+│   └── grimoire/
+│       ├── __init__.py
+│       ├── light_spellbook.py     ← 遅延 import で循環依存を回避
+│       ├── light_validator.py     ← validate_ingredients (lazy)
+│       ├── dark_spellbook.py      ← わざと循環 import
+│       └── dark_validator.py
+├── elements.py                    ← create_fire, create_water (ルート)
+├── ft_alembic_0.py 〜 ft_alembic_5.py     ← Part I: 各 import 構文をテスト
+├── ft_distillation_0.py, ft_distillation_1.py   ← Part II: nested import + alias
+├── ft_transmutation_0.py 〜 ft_transmutation_2.py ← Part III: 絶対 vs 相対 import
+└── ft_kaboom_0.py, ft_kaboom_1.py              ← Part IV: 循環 import の回避と発生
+```
+
+実行はすべて `pm06/` 直下から `python3 ft_xxx.py`。
+
+### Part I: The Alembic — 各種 import 構文の使い分け
+
+| ファイル | 構文 | 期待出力（要点） |
+|----------|------|------------------|
+| `ft_alembic_0.py` | `import elements` | `Testing create_fire: Fire element created` |
+| `ft_alembic_1.py` | `from elements import create_water` | `Testing create_water: Water element created` |
+| `ft_alembic_2.py` | `import alchemy.elements` | `Testing create_earth: Earth element created` |
+| `ft_alembic_3.py` | `from alchemy.elements import create_air` | `Testing create_air: Air element created` |
+| `ft_alembic_4.py` | `import alchemy` | `create_air` は成功するが、隠された `create_earth` 呼び出しで **`AttributeError` を意図的に発生** |
+| `ft_alembic_5.py` | `from alchemy import create_air` | `Testing create_air: Air element created` |
+
+`ft_alembic_4.py` は mypy で `[attr-defined]` 警告も出る（PDF 仕様：*"A mypy error will also raise,
+again, on purpose."*）。
+
+### Part II: Distillation — nested import とエイリアス
+
+| ファイル | 内容 |
+|----------|------|
+| `ft_distillation_0.py` | `from alchemy.potions import healing_potion, strength_potion` で直接 |
+| `ft_distillation_1.py` | `import alchemy` 経由で `alchemy.strength_potion()` と `alchemy.heal()`（`healing_potion` の alias）|
+
+`alchemy/__init__.py` で `from .potions import healing_potion as heal` してエイリアスを公開。
+
+### Part III: The Great Transmutation — 絶対 import vs 相対 import
+
+`alchemy/transmutation/recipes.py` は 1 ファイル内に絶対と相対の両方を使用:
+
+```python
+from elements import create_fire              # 絶対（プロジェクトルート）
+from alchemy.potions import strength_potion   # 絶対（パッケージ内）
+from ..elements import create_air             # 相対（親パッケージ）
+```
+
+| ファイル | アクセス方法 |
+|----------|------------|
+| `ft_transmutation_0.py` | `import alchemy.transmutation.recipes` でファイル直接 |
+| `ft_transmutation_1.py` | `from alchemy import transmutation` でモジュール直接 |
+| `ft_transmutation_2.py` | `import alchemy` のみ — `alchemy/__init__.py` で `lead_to_gold` を再公開 |
+
+期待出力（共通）:
+```
+Testing lead to gold: Recipe transmuting Lead to Gold: brew 'Air element created' and 'Strength potion brewed with 'Fire element created' and 'Water element created'' mixed with 'Fire element created'
+```
+
+### Part IV: Avoid the Explosion — 循環 import
+
+#### `ft_kaboom_0.py` — light 版（爆発しない）
+
+`light_spellbook.py` は `validate_ingredients` を**モジュールトップで** import するが、
+`light_validator.py` は `light_spell_allowed_ingredients()` を**関数内で遅延 import** する。
+これで両モジュールが完全初期化された後にのみクロス参照が起きるため循環が解ける。
+
+期待出力:
+```
+=== Kaboom 0 ===
+Using grimoire module directly
+Testing record light spell: Spell recorded: Fantasy (Earth, wind and fire - VALID)
+```
+
+#### `ft_kaboom_1.py` — dark 版（**意図的に爆発**）
+
+`dark_spellbook.py` と `dark_validator.py` の両方がトップで相互 import しているため、
+最初の import が完了する前にもう一方が参照され `ImportError` (partially initialized module)。
+
+```
+ImportError: cannot import name 'dark_spell_allowed_ingredients' from partially
+initialized module 'alchemy.grimoire.dark_spellbook' (most likely due to a
+circular import)
+```
+
+PDF が「pedagogical purposes」と明記しており、例外は catch しない。
+
+---
+
 # 全体を通しての学習ロードマップ
 
 | Module | プロジェクト名 | テーマ | 主要概念 |
@@ -870,6 +977,7 @@ Log Processor: total 4 items processed, remaining 0 on processor
 | pm03 | Data Quest | データ構造 | list/tuple/set/dict、generator、内包表記 |
 | pm04 | Data Archivist | I/O | ファイル操作、`with`、標準ストリーム |
 | pm05 | Code Nexus | 抽象化 | ABC、Protocol、ポリモーフィズム |
+| pm06 | The Codex | import 機構 | パッケージ初期化、絶対/相対 import、循環依存回避 |
 
 **段階的な習熟**: 手続き型 → オブジェクト指向 → 防御的プログラミング → データ操作 →
 I/O → 設計パターン、という順で実務で必要な Python 技能を積み上げる構成。
@@ -893,6 +1001,8 @@ mypy 提出用/
   PDF が *"on purpose"* と明記。
 - `pm05/ex0,ex1,ex2`: specialized クラスの `ingest` は仕様上シグネチャを絞る設計のため
   `[override]` 警告が出る。
+- `pm06/ft_alembic_4.py`: `alchemy.create_earth()` 呼び出しで `[attr-defined]` 警告。
+  PDF が *"A mypy error will also raise, again, on purpose"* と明記。
 
 これらは仕様書で **意図的に残すよう指示** されている警告のため、`# type: ignore` で
 抑制してはならない。
