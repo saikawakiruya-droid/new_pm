@@ -20,6 +20,10 @@ venv/
 # Working files (PDF text extracts used only for reference)
 _pdftxt/
 
+# Local-only tools (re-download from remote when needed)
+data_generator.tar
+generator.tar.gz
+
 # Generated test artifact (recreated by running pm04/ex3)
 提出用/pm04/ex3/new_archive.txt
 
