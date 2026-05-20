@@ -1,9 +1,27 @@
-# Python bytecode
+# Python bytecode / caches
 __pycache__/
 *.py[cod]
+.mypy_cache/
+.pytest_cache/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+.venv_pdf/
 
 # Claude Code local settings
 **/.claude/settings.local.json
 
+# Working files (PDF text extracts used only for reference)
+_pdftxt/
+
 # Generated test artifact (recreated by running pm04/ex3)
 提出用/pm04/ex3/new_archive.txt
+
+# Generated maze output (recreated by running a_maze_ing.py)
+提出用/a_maze_ing/maze.txt
