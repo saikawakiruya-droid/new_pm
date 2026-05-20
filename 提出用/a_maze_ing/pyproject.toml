@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mazegen"
+version = "1.0.0"
+description = "Reusable maze generator (A-Maze-ing, 42 curriculum)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "saikawakiruya" }]
+keywords = ["maze", "generator", "backtracker", "prim", "kruskal"]
+
+[project.urls]
+Repository = "https://github.com/saikawakiruya-droid/new_pm"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mazegen"]
+
+[tool.hatch.build.targets.sdist]
+include = ["mazegen", "README.md", "pyproject.toml"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+exclude = ['^output_validator\.py$', '^build/', '^dist/']
