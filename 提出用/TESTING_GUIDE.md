@@ -388,8 +388,9 @@ Operation completed successfully
 All error types tested successfully!
 ```
 **学ぶこと**: ValueError / ZeroDivisionError / FileNotFoundError / TypeError、複数例外を 1 つの try で捕捉
-**注意**: `_s = "plant" + 5` は mypy がエラーを出す。PDF に *"That's its job! So, to test
+**注意**: `_ = "plant" + 5` は mypy がエラーを出す。PDF に *"That's its job! So, to test
 this exception, we need to keep this error on purpose."* と明記されており、**意図的に残す**。
+変数名を `_s` などにすると flake8 F841（未使用変数）で落ちるため、慣例で許容される `_` 単独にする。
 
 ### ex3: Making Your Own Error Types — `ex3/ft_custom_errors.py`
 ```bash
@@ -995,8 +996,8 @@ mypy 提出用/
 ```
 
 **意図的に残された mypy 警告（PDF で指示）**:
-- `pm02/ex2`: `_s = "plant" + 5` — PDF に *"That's its job!"* と明記。TypeError を発生させる
-  ためのコードなので残す。
+- `pm02/ex2`: `_ = "plant" + 5` — PDF に *"That's its job!"* と明記。TypeError を発生させる
+  ためのコードなので残す（変数名 `_` 単独で flake8 F841 を回避）。
 - `pm05/ex0`: `num.ingest("foo")` — 検証なしの不正 ingest テストで `[arg-type]` 警告が出るが
   PDF が *"on purpose"* と明記。
 - `pm05/ex0,ex1,ex2`: specialized クラスの `ingest` は仕様上シグネチャを絞る設計のため

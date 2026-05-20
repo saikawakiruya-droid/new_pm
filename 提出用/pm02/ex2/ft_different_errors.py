@@ -7,12 +7,12 @@ def garden_operations(operation_number: int) -> None:
         _f = open("/non/existent/file")
         _f.close()
     elif operation_number == 3:
-        _s = "plant" + 5
+        _ = "plant" + 5
 
 
-def test_error_types() -> None:
+def test_error_types(operations: list[int]) -> None:
     print("=== Garden Error Types Demo ===")
-    for op in range(5):
+    for op in operations:
         print(f"Testing operation {op}...")
         try:
             garden_operations(op)
@@ -28,4 +28,4 @@ def test_error_types() -> None:
 
 
 if __name__ == "__main__":
-    test_error_types()
+    test_error_types([0, 1, 2, 3, 4])

@@ -7,9 +7,8 @@ def input_temperature(temp_str: str) -> int:
     return temp
 
 
-def test_temperature() -> None:
+def test_temperature(inputs: list[str]) -> None:
     print("=== Garden Temperature Checker ===")
-    inputs: list[str] = ["25", "abc", "100", "-50"]
     for value in inputs:
         print(f"\nInput data is '{value}'")
         try:
@@ -21,4 +20,4 @@ def test_temperature() -> None:
 
 
 if __name__ == "__main__":
-    test_temperature()
+    test_temperature(["25", "abc", "100", "-50"])
