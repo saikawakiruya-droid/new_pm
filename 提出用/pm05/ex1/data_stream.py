@@ -166,7 +166,7 @@ class DataStream:
         return self._processors
 
 
-def main() -> None:
+def main(batch: list[typing.Any]) -> None:
     print("=== Code Nexus - Data Stream ===")
     print()
     print("Initialize Data Stream...")
@@ -178,22 +178,6 @@ def main() -> None:
     stream.register_processor(NumericProcessor())
     print()
 
-    batch: list[typing.Any] = [
-        "Hello world",
-        [3.14, -1, 2.71],
-        [
-            {
-                "log_level": "WARNING",
-                "log_message": "Telnet access! Use ssh instead",
-            },
-            {
-                "log_level": "INFO",
-                "log_message": "User wil is connected",
-            },
-        ],
-        42,
-        ["Hi", "five"],
-    ]
     print(f"Send first batch of data on stream: {batch}")
     stream.process_stream(batch)
     stream.print_processors_stats()
@@ -222,4 +206,19 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main([
+        "Hello world",
+        [3.14, -1, 2.71],
+        [
+            {
+                "log_level": "WARNING",
+                "log_message": "Telnet access! Use ssh instead",
+            },
+            {
+                "log_level": "INFO",
+                "log_message": "User wil is connected",
+            },
+        ],
+        42,
+        ["Hi", "five"],
+    ])

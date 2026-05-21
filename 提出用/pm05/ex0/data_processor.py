@@ -112,7 +112,11 @@ class LogProcessor(DataProcessor):
         return f"{level}: {message}"
 
 
-def main() -> None:
+def main(
+    numbers: list[int],
+    texts: list[str],
+    logs: list[dict[str, str]],
+) -> None:
     print("=== Code Nexus - Data Processor ===")
     print()
 
@@ -129,7 +133,6 @@ def main() -> None:
     except ValueError as e:
         print(f" Got exception: {e}")
 
-    numbers: list[int] = [1, 2, 3, 4, 5]
     print(f" Processing data: {numbers}")
     num.ingest(numbers)
     print(" Extracting 3 values...")
@@ -141,7 +144,6 @@ def main() -> None:
     print("Testing Text Processor...")
     txt: TextProcessor = TextProcessor()
     print(f" Trying to validate input '42': {txt.validate(42)}")
-    texts: list[str] = ["Hello", "Nexus", "World"]
     print(f" Processing data: {texts}")
     txt.ingest(texts)
     print(" Extracting 1 value...")
@@ -152,10 +154,6 @@ def main() -> None:
     print("Testing Log Processor...")
     log: LogProcessor = LogProcessor()
     print(f" Trying to validate input 'Hello': {log.validate('Hello')}")
-    logs: list[dict[str, str]] = [
-        {"log_level": "NOTICE", "log_message": "Connection to server"},
-        {"log_level": "ERROR", "log_message": "Unauthorized access!!"},
-    ]
     print(f" Processing data: {logs}")
     log.ingest(logs)
     print(" Extracting 2 values...")
@@ -165,4 +163,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(
+        numbers=[1, 2, 3, 4, 5],
+        texts=["Hello", "Nexus", "World"],
+        logs=[
+            {"log_level": "NOTICE", "log_message": "Connection to server"},
+            {"log_level": "ERROR", "log_message": "Unauthorized access!!"},
+        ],
+    )

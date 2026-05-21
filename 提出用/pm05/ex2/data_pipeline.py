@@ -193,7 +193,10 @@ class DataStream:
                 plugin.process_output(data)
 
 
-def main() -> None:
+def main(
+    batch1: list[typing.Any],
+    batch2: list[typing.Any],
+) -> None:
     print("=== Code Nexus - Data Pipeline ===")
     print()
     print("Initialize Data Stream...")
@@ -207,22 +210,6 @@ def main() -> None:
     stream.register_processor(LogProcessor())
     print()
 
-    batch1: list[typing.Any] = [
-        "Hello world",
-        [3.14, -1, 2.71],
-        [
-            {
-                "log_level": "WARNING",
-                "log_message": "Telnet access! Use ssh instead",
-            },
-            {
-                "log_level": "INFO",
-                "log_message": "User wil is connected",
-            },
-        ],
-        42,
-        ["Hi", "five"],
-    ]
     print(f"Send first batch of data on stream: {batch1}")
     stream.process_stream(batch1)
     stream.print_processors_stats()
@@ -233,19 +220,6 @@ def main() -> None:
     stream.print_processors_stats()
     print()
 
-    batch2: list[typing.Any] = [
-        21,
-        ["I love AI", "LLMs are wonderful", "Stay healthy"],
-        [
-            {"log_level": "ERROR", "log_message": "500 server crash"},
-            {
-                "log_level": "NOTICE",
-                "log_message": "Certificate expires in 10 days",
-            },
-        ],
-        [32, 42, 64, 84, 128, 168],
-        "World hello",
-    ]
     print(f"Send another batch of data: {batch2}")
     stream.process_stream(batch2)
     stream.print_processors_stats()
@@ -257,4 +231,34 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(
+        batch1=[
+            "Hello world",
+            [3.14, -1, 2.71],
+            [
+                {
+                    "log_level": "WARNING",
+                    "log_message": "Telnet access! Use ssh instead",
+                },
+                {
+                    "log_level": "INFO",
+                    "log_message": "User wil is connected",
+                },
+            ],
+            42,
+            ["Hi", "five"],
+        ],
+        batch2=[
+            21,
+            ["I love AI", "LLMs are wonderful", "Stay healthy"],
+            [
+                {"log_level": "ERROR", "log_message": "500 server crash"},
+                {
+                    "log_level": "NOTICE",
+                    "log_message": "Certificate expires in 10 days",
+                },
+            ],
+            [32, 42, 64, 84, 128, 168],
+            "World hello",
+        ],
+    )
