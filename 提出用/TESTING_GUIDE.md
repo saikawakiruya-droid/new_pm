@@ -475,34 +475,58 @@ Total arguments: 4
 **学ぶこと**: `import sys`、`sys.argv`、リストの添字アクセス
 
 ### ex1: Score Cruncher — `ex1/ft_score_analytics.py`
+有効スコアは **0〜100 かつ 5 の倍数**。整数化失敗・範囲外・5 の倍数違反は
+破棄し、破棄総数を `Invalid scores discarded:` として報告する（PDF 例から
+カスタマイズ）。
 ```bash
-python3 ft_score_analytics.py 1500 2300 1800 2100 1950
+python3 ft_score_analytics.py 20 40 60 80 100
 python3 ft_score_analytics.py
 python3 ft_score_analytics.py ab ac
+python3 ft_score_analytics.py 20 ab 7 105 -5 50
 ```
 **期待出力**:
 ```
 === Player Score Analytics ===
-Scores processed: [1500, 2300, 1800, 2100, 1950]
+Scores processed: [20, 40, 60, 80, 100]
+Invalid scores discarded: 0
 Total players: 5
-Total score: 9650
-Average score: 1930.0
-High score: 2300
-Low score: 1500
-Score range: 800
+Total score: 300
+Average score: 60.0
+High score: 100
+Low score: 20
+Score range: 80
 ```
 ```
 === Player Score Analytics ===
+Invalid scores discarded: 0
 No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...
 ```
 ```
 === Player Score Analytics ===
 Invalid parameter: 'ab'
 Invalid parameter: 'ac'
+Invalid scores discarded: 2
 No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...
 ```
-不正値は破棄し、有効値だけで集計（数・合計・平均・最大・最小・範囲）。
-**学ぶこと**: list、`sum()`/`max()`/`min()`、try/except による入力サニタイズ
+```
+=== Player Score Analytics ===
+Invalid parameter: 'ab'
+Invalid score: 7
+Invalid score: 105
+Invalid score: -5
+Scores processed: [20, 50]
+Invalid scores discarded: 4
+Total players: 2
+Total score: 70
+Average score: 35.0
+High score: 50
+Low score: 20
+Score range: 30
+```
+非整数は `Invalid parameter: '<arg>'`、整数だが範囲外/5 の倍数違反は
+`Invalid score: <n>` で報告し、両方とも `invalid_count` に加算される。
+**学ぶこと**: list、`sum()`/`max()`/`min()`、try/except による入力サニタイズ、
+範囲チェックと剰余判定の組み合わせ
 
 ### ex2: Position Tracker — `ex2/ft_coordinate_system.py`
 ```bash
