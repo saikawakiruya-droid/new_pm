@@ -10,9 +10,9 @@ def garden_operations(operation_number: int) -> None:
         _ = "plant" + 5
 
 
-def test_error_types(operations: list[int]) -> None:
+def test_error_types() -> None:
     print("=== Garden Error Types Demo ===")
-    for op in operations:
+    for op in range(5):
         print(f"Testing operation {op}...")
         try:
             garden_operations(op)
@@ -28,4 +28,4 @@ def test_error_types(operations: list[int]) -> None:
 
 
 if __name__ == "__main__":
-    test_error_types([0, 1, 2, 3, 4])
+    test_error_types()
