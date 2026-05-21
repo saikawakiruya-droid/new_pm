@@ -968,6 +968,335 @@ PDF が「pedagogical purposes」と明記しており、例外は catch しな�
 
 ---
 
+## pm07 - DataDeck（Abstract Card Architecture）
+
+**学習目的**: 抽象クラスを用いたデザインパターン 3 種 — Abstract Factory / Capability Mixin / Strategy
+
+PDF 構造に従い、テストスクリプト (`battle.py` / `capacitor.py` / `tournament.py`) は
+`pm07/` 直下に置き、`exN/` はそれぞれ独立したパッケージとする:
+
+```
+提出用/pm07/
+├── battle.py        ← ex0 driver
+├── capacitor.py     ← ex1 driver
+├── tournament.py    ← ex2 driver
+├── ex0/{creatures.py, factories.py, __init__.py}
+├── ex1/{capabilities.py, creatures.py, factories.py, __init__.py}
+└── ex2/{strategies.py, __init__.py}
+```
+
+### ex0: Creature Factory — `battle.py`
+
+```bash
+cd pm07
+python3 battle.py
+```
+
+**期待出力**:
+```
+Testing factory
+Flameling is a Fire type Creature
+Flameling uses Ember!
+Pyrodon is a Fire/Flying type Creature
+Pyrodon uses Flamethrower!
+Testing factory
+Aquabub is a Water type Creature
+Aquabub uses Water Gun!
+Torragon is a Water type Creature
+Torragon uses Hydro Pump!
+Testing battle
+Flameling is a Fire type Creature
+vs.
+Aquabub is a Water type Creature
+fight!
+Flameling uses Ember!
+Aquabub uses Water Gun!
+```
+**学ぶこと**: Abstract Factory パターン、`ex0/__init__.py` で factory のみ公開
+
+### ex1: Capabilities — `capacitor.py`
+
+```bash
+cd pm07
+python3 capacitor.py
+```
+
+**期待出力**:
+```
+Testing Creature with healing capability
+base:
+Sproutling is a Grass type Creature
+Sproutling uses Vine Whip!
+Sproutling heals itself for a small amount
+evolved:
+...
+Testing Creature with transform capability
+base:
+Shiftling is a Normal type Creature
+Shiftling attacks normally.
+Shiftling shifts into a sharper form!
+Shiftling performs a boosted strike!
+Shiftling returns to normal.
+evolved:
+Morphagon is a Normal/Dragon type Creature
+...
+```
+**学ぶこと**: 多重継承 (`Creature` + capability mixin)、`TransformCapability.transformed`
+状態が `attack()` の出力に影響、`isinstance` ナローイングで安全に capability メソッドを呼ぶ
+
+### ex2: Abstract Strategy — `tournament.py`
+
+```bash
+cd pm07
+python3 tournament.py
+```
+
+**期待出力**（要点）:
+```
+Tournament 0 (basic)
+[ (Flameling+Normal), (Healing+Defensive) ]
+*** Tournament ***
+2 opponents involved
+* Battle *
+...
+Tournament 1 (error)
+[ (Flameling+Aggressive), (Healing+Defensive) ]
+...
+Battle error, aborting tournament: Invalid Creature 'Flameling' for this aggressive strategy
+Tournament 2 (multiple)
+...
+```
+**学ぶこと**: Strategy パターン、`is_valid()` で適合性チェック、
+`InvalidStrategyError` で無効な組み合わせを表現、round-robin で全 opponent を対戦
+
+---
+
+## pm08 - The Matrix（Data Engineering Environment）
+
+**学習目的**: 仮想環境、pip / Poetry、`.env` 環境変数の 3 種の基礎インフラ
+
+### ex0: Entering the Matrix — `ex0/construct.py`
+
+```bash
+cd pm08/ex0
+python3 construct.py                    # global Python の場合
+python3 -m venv matrix_env              # 仮想環境作成
+matrix_env\Scripts\activate             # Windows
+python3 construct.py                    # 仮想環境内で再実行
+```
+
+仮想環境の有無で出力が変わる（`sys.prefix != sys.base_prefix` で判定）。
+
+### ex1: Loading Programs — `ex1/loading.py`
+
+```bash
+cd pm08/ex1
+pip install -r requirements.txt
+python3 loading.py
+```
+
+**期待出力**:
+```
+LOADING STATUS: Loading programs...
+Checking dependencies:
+[OK] pandas (X.X.X) - Data manipulation ready
+[OK] numpy (X.X.X) - Numerical computation ready
+[OK] matplotlib (X.X.X) - Visualization ready
+Analyzing Matrix data...
+Processing 1000 data points...
+Generating visualization...
+Analysis complete!
+Results saved to: matrix_analysis.png
+```
+`matrix_analysis.png` は実行のたびに生成される（`.gitignore` 済み）。
+
+**学ぶこと**: `importlib.util.find_spec()` で graceful な依存チェック、
+`requirements.txt` (pip) と `pyproject.toml` (Poetry) の使い分け
+
+### ex2: Accessing the Mainframe — `ex2/oracle.py`
+
+```bash
+cd pm08/ex2
+pip install python-dotenv
+cp .env.example .env       # 環境別の値を書く
+python3 oracle.py
+MATRIX_MODE=production API_KEY=secret123 python3 oracle.py  # env で override
+```
+
+**期待出力**: 設定値表示 + セキュリティチェック。`.env` は `.gitignore` 済み、
+`.env.example` のみコミット。
+
+**学ぶこと**: `python-dotenv` で `.env` 読み込み、`os.environ` による override、
+本物の secret を git に commit しない設計
+
+---
+
+## pm09 - Cosmic Data（Pydantic Models & Validation）
+
+**学習目的**: Pydantic 2.x によるデータバリデーション — 基本制約 / カスタムルール / ネスト
+
+**実行前に**:
+```bash
+pip install pydantic
+```
+
+### ex0: Space Station Data — `ex0/space_station.py`
+
+```bash
+python3 pm09/ex0/space_station.py
+```
+
+**期待出力**:
+```
+Space Station Data Validation
+========================================
+Valid station created:
+ID: ISS001
+...
+========================================
+Expected validation error:
+Input should be less than or equal to 20
+```
+**学ぶこと**: `BaseModel` + `Field(min_length, max_length, ge, le)`、`Optional`、
+`ValidationError` のメッセージ取得
+
+### ex1: Alien Contact Logs — `ex1/alien_contact.py`
+
+```bash
+python3 pm09/ex1/alien_contact.py
+```
+
+**期待出力**:
+```
+Alien Contact Log Validation
+======================================
+Valid contact report:
+...
+======================================
+Expected validation error:
+Telepathic contact requires at least 3 witnesses
+```
+**学ぶこと**: `@model_validator(mode="after")` でビジネスルール
+（contact_id prefix、physical → verified 必須、telepathic → witness ≥ 3、
+strong signal → message 必須）、validator は最後に `return self`
+
+### ex2: Space Crew Management — `ex2/space_crew.py`
+
+```bash
+python3 pm09/ex2/space_crew.py
+```
+
+**期待出力**: 有効 mission の crew 表示 + 無効 mission の validation error。
+
+**学ぶこと**: ネストモデル（`SpaceMission` 内に `list[CrewMember]`）、
+`Rank` Enum、長期 mission の 50% 経験者ルール、commander/captain 必須
+
+---
+
+## pm10 - FuncMage（Functional Programming）
+
+**学習目的**: 関数型プログラミング — lambda / 高階関数 / クロージャ / functools / decorator
+
+外部ライブラリ禁止、ファイル I/O 禁止、`global` 禁止 (`nonlocal` は可)。
+
+### ex0: Lambda Sanctum — `ex0/lambda_spells.py`
+
+```bash
+python3 pm10/ex0/lambda_spells.py
+```
+
+**期待出力**（要点）:
+```
+Testing artifact sorter...
+Fire Staff (92 power) comes before Crystal Orb (85 power)
+Testing spell transformer...
+* fireball * * heal * * shield *
+```
+**学ぶこと**: lambda + `sorted()` / `filter()` / `map()` / `min()` / `max()`、
+`mage_stats()` の集約処理（`round()` で 2 桁丸め）
+
+### ex1: Higher Realm — `ex1/higher_magic.py`
+
+```bash
+python3 pm10/ex1/higher_magic.py
+```
+
+**期待出力**（要点）:
+```
+Testing spell combiner...
+Combined spell result: ...
+Testing power amplifier...
+Original: 10, Amplified: 30
+```
+**学ぶこと**: 高階関数 (`spell_combiner` / `power_amplifier` / `conditional_caster`
+/ `spell_sequence`)、first-class function、`Callable` は `collections.abc` から import
+
+### ex2: Memory Depths — `ex2/scope_mysteries.py`
+
+```bash
+python3 pm10/ex2/scope_mysteries.py
+```
+
+**期待出力**:
+```
+Testing mage counter...
+counter_a call 1: 1
+counter_a call 2: 2
+counter_b call 1: 1
+...
+```
+**学ぶこと**: クロージャ、`nonlocal`、`global` 禁止の理由、独立した state を持つ
+複数 counter
+
+### ex3: Ancient Library — `ex3/functools_artifacts.py`
+
+```bash
+python3 pm10/ex3/functools_artifacts.py
+```
+
+**期待出力**（要点）:
+```
+Testing spell reducer...
+Sum: 100
+Product: 240000
+Max: 40
+Testing memoized fibonacci...
+Fib(15): 610
+Testing spell dispatcher...
+Damage spell: 42 damage
+Enchantment: fireball
+Multi-cast: 3 spells
+Unknown spell type
+```
+**学ぶこと**: `functools.reduce` + `operator`、`functools.partial`、
+`functools.lru_cache`、`functools.singledispatch`
+
+### ex4: Master's Tower — `ex4/decorator_mastery.py`
+
+```bash
+python3 pm10/ex4/decorator_mastery.py
+```
+
+**期待出力**（要点）:
+```
+Testing spell timer...
+Casting fireball...
+Spell completed in 0.XXX seconds
+Testing retrying spell...
+Spell failed, retrying... (attempt 1/3)
+...
+Testing MageGuild...
+True
+False
+Successfully cast Lightning with 15 power
+Insufficient power for this spell
+```
+**学ぶこと**: decorator (`spell_timer` / `power_validator` / `retry_spell`)、
+`functools.wraps` で metadata 保持、`@staticmethod` vs instance method、
+decorator factory（引数付き decorator）
+
+---
+
 # 全体を通しての学習ロードマップ
 
 | Module | プロジェクト名 | テーマ | 主要概念 |
@@ -979,9 +1308,14 @@ PDF が「pedagogical purposes」と明記しており、例外は catch しな�
 | pm04 | Data Archivist | I/O | ファイル操作、`with`、標準ストリーム |
 | pm05 | Code Nexus | 抽象化 | ABC、Protocol、ポリモーフィズム |
 | pm06 | The Codex | import 機構 | パッケージ初期化、絶対/相対 import、循環依存回避 |
+| pm07 | DataDeck | デザインパターン | Abstract Factory、Capability Mixin、Strategy |
+| pm08 | The Matrix | 環境管理 | venv、pip/Poetry、`.env` と環境変数 |
+| pm09 | Cosmic Data | バリデーション | Pydantic 2.x、Field 制約、`@model_validator`、ネスト |
+| pm10 | FuncMage | 関数型 | lambda、高階関数、クロージャ、functools、decorator |
 
 **段階的な習熟**: 手続き型 → オブジェクト指向 → 防御的プログラミング → データ操作 →
-I/O → 設計パターン、という順で実務で必要な Python 技能を積み上げる構成。
+I/O → 設計パターン → import → 高度な OOP → 環境管理 → データ整合性 → 関数型、
+という順で実務で必要な Python 技能を積み上げる構成。
 
 ---
 
