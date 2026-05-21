@@ -401,13 +401,13 @@ python3 ft_custom_errors.py
 === Custom Garden Errors Demo ===
 
 Testing PlantError...
-Caught PlantError: The tomato plant is wilting!
+Caught PlantError: The plant is wilting!
 
 Testing WaterError...
 Caught WaterError: Not enough water in the tank!
 
 Testing catching all garden errors...
-Caught GardenError: The tomato plant is wilting!
+Caught GardenError: The plant is wilting!
 Caught GardenError: Not enough water in the tank!
 
 All custom error types work correctly!

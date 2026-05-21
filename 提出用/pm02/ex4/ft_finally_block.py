@@ -14,7 +14,7 @@ def water_plant(plant_name: str) -> None:
     print(f"Watering {plant_name}: [OK]")
 
 
-def test_watering_system(plants: list[str]) -> None:
+def test_watering_system(*plants: str) -> None:
     try:
         print("Opening watering system")
         for plant in plants:
@@ -26,20 +26,13 @@ def test_watering_system(plants: list[str]) -> None:
         print("Closing watering system")
 
 
-def main(valid_plants: list[str], invalid_plants: list[str]) -> None:
+if __name__ == "__main__":
     print("=== Garden Watering System ===")
 
     print("\nTesting valid plants...")
-    test_watering_system(valid_plants)
+    test_watering_system("Tomato", "Lettuce", "Carrots")
 
     print("\nTesting invalid plants...")
-    test_watering_system(invalid_plants)
+    test_watering_system("Tomato", "lettuce", "Carrots")
 
     print("\nCleanup always happens, even with errors!")
-
-
-if __name__ == "__main__":
-    main(
-        ["Tomato", "Lettuce", "Carrots"],
-        ["Tomato", "lettuce", "Carrots"],
-    )

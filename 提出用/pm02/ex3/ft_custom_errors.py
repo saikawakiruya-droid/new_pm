@@ -14,14 +14,14 @@ class WaterError(GardenError):
 
 
 def trigger_plant_error() -> None:
-    raise PlantError("The tomato plant is wilting!")
+    raise PlantError("The plant is wilting!")
 
 
 def trigger_water_error() -> None:
     raise WaterError("Not enough water in the tank!")
 
 
-def test_custom_errors() -> None:
+if __name__ == "__main__":
     print("=== Custom Garden Errors Demo ===")
 
     print("\nTesting PlantError...")
@@ -44,7 +44,3 @@ def test_custom_errors() -> None:
             print(f"Caught GardenError: {e}")
 
     print("\nAll custom error types work correctly!")
-
-
-if __name__ == "__main__":
-    test_custom_errors()
