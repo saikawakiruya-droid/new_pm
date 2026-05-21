@@ -1,8 +1,16 @@
+#!/usr/bin/env python3
 import sys
 import typing
 
 
-def main() -> None:
+def ft_archive_creation() -> None:
+    """読み込んだファイルの各行末に `#` を付けて任意のファイルへ保存する。
+
+    `with` を使わず明示的に `open()` / `close()` を扱う ex0 拡張版。
+    読み込み → 変換 → 対話入力（保存先ファイル名）→ 書き込みの順で
+    実行し、入力が空なら保存をスキップする。ファイル名は CLI から
+    取得するため関数内で `sys.argv` を直接参照する設計。
+    """
     if len(sys.argv) != 2:
         print("Usage: ft_archive_creation.py <file>")
         return
@@ -55,4 +63,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ft_archive_creation()

@@ -1,8 +1,16 @@
+#!/usr/bin/env python3
 import sys
 import typing
 
 
-def main() -> None:
+def ft_stream_management() -> None:
+    """`input()` を使わず標準ストリーム経由で ex1 と同じ処理を行う。
+
+    通常出力は `sys.stdout`、エラーは `[STDERR]` プレフィックス付きで
+    `sys.stderr`、対話入力は `sys.stdin.readline()` から取得する。
+    ファイル名は CLI から取得するため関数内で `sys.argv` を直接参照
+    する設計。
+    """
     if len(sys.argv) != 2:
         sys.stdout.write("Usage: ft_stream_management.py <file>\n")
         return
@@ -59,4 +67,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ft_stream_management()

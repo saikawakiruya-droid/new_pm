@@ -1,8 +1,17 @@
+#!/usr/bin/env python3
+
+
 def secure_archive(
     filename: str,
     action: str = "read",
     content: str = "",
 ) -> tuple[bool, str]:
+    """ファイル I/O を `with` で安全に行い `(成否, 結果文字列)` を返す。
+
+    `action="read"` で内容を読み、`action="write"` で `content` を書き込み
+    成功メッセージを返す。失敗時は例外を捕捉し `(False, エラーメッセージ)`
+    にラップして返す。
+    """
     try:
         if action == "read":
             with open(filename, "r") as f:
@@ -17,13 +26,20 @@ def secure_archive(
         return (False, str(e))
 
 
-def main(
+def ft_vault_security(
     nonexistent_file: str,
     inaccessible_file: str,
     regular_file: str,
     output_file: str,
     fallback_content: str,
 ) -> None:
+    """`secure_archive()` の各ケースを順に呼んで結果タプルを表示する。
+
+    存在しないファイル・アクセス不可ファイル・通常ファイルの読み込みを
+    試した上で、読み込み成功時はその内容を、失敗時は `fallback_content`
+    を書き込みに使う。各パスはテスト時に差し替え可能なよう `__main__`
+    側で構築して渡す。
+    """
     print("=== Cyber Archives Security ===")
 
     print("Using 'secure_archive' to read from a nonexistent file:")
@@ -55,10 +71,16 @@ def main(
 
 
 if __name__ == "__main__":
-    main(
-        nonexistent_file="/not/existing/file",
-        inaccessible_file="/etc/master.passwd",
-        regular_file="ancient_fragment.txt",
-        output_file="new_archive.txt",
-        fallback_content="sample content",
+    nonexistent_file: str = "/not/existing/file"
+    inaccessible_file: str = "/etc/master.passwd"
+    regular_file: str = "ancient_fragment.txt"
+    output_file: str = "new_archive.txt"
+    fallback_content: str = "sample content"
+
+    ft_vault_security(
+        nonexistent_file,
+        inaccessible_file,
+        regular_file,
+        output_file,
+        fallback_content,
     )
