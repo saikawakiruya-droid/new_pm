@@ -1,20 +1,9 @@
 import random
 
 
-def main() -> None:
+def main(players: list[str]) -> None:
     print("=== Game Data Alchemist ===")
 
-    players: list[str] = [
-        "Alice",
-        "bob",
-        "Charlie",
-        "dylan",
-        "Emma",
-        "Gregory",
-        "john",
-        "kevin",
-        "Liam",
-    ]
     print(f"\nInitial list of players: {players}")
 
     all_capitalized: list[str] = [name.capitalize() for name in players]
@@ -42,4 +31,14 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main([
+        "Alice",
+        "bob",
+        "Charlie",
+        "dylan",
+        "Emma",
+        "Gregory",
+        "john",
+        "kevin",
+        "Liam",
+    ])
