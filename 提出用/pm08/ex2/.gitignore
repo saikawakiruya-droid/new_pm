@@ -1,0 +1,4 @@
+# pm08 ex2 - keep real .env files out of version control.
+# Real secrets (API keys, DB URLs) must never land in git history;
+# only .env.example is committed as a template.
+.env

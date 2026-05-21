@@ -29,3 +29,9 @@ generator.tar.gz
 
 # Generated maze output (recreated by running a_maze_ing.py)
 提出用/a_maze_ing/maze.txt
+
+# pm08 ex1 generated visualization (recreated by running loading.py)
+提出用/pm08/ex1/matrix_analysis.png
+
+# pm08 ex2 real .env (only .env.example is committed)
+提出用/pm08/ex2/.env
