@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 from typing import Any
 
 
@@ -200,53 +201,72 @@ def display_plant_stats(plant: Any) -> None:
     plant.display_stats()
 
 
-if __name__ == "__main__":
+def ft_garden_analytics(
+    young_age: int,
+    old_age: int,
+    flower: Flower,
+    tree: Tree,
+    seed: Seed,
+    seed_count: int,
+) -> None:
+    """庭の統計機能（`@staticmethod` / `@classmethod` / ネストクラス）のデモ。
+
+    呼び出し側から年齢チェック用の 2 値、`Flower` / `Tree` / `Seed` の
+    各インスタンス、Seed に設定する種数を受け取り、それぞれの代表的な
+    操作を実行する。最後に `Plant.anonymous()` で匿名生成も確認する。
+    具体データは関数内に持たず、テスト時に呼び出し側で差し替え可能。
+    """
     print("=== Garden statistics ===")
 
     print("=== Check year-old")
     print(
-        f"Is 30 days more than a year? -> "
-        f"{Plant.is_older_than_year(30)}"
+        f"Is {young_age} days more than a year? -> "
+        f"{Plant.is_older_than_year(young_age)}"
     )
     print(
-        f"Is 400 days more than a year? -> "
-        f"{Plant.is_older_than_year(400)}"
+        f"Is {old_age} days more than a year? -> "
+        f"{Plant.is_older_than_year(old_age)}"
     )
     print()
 
     print("=== Flower")
-    rose = Flower("Rose", 15.0, 10, "red")
-    rose.show()
-    display_plant_stats(rose)
-    print("[asking the rose to grow and bloom]")
-    rose.grow()
-    rose.bloom()
-    rose.show()
-    display_plant_stats(rose)
+    flower.show()
+    display_plant_stats(flower)
+    print(f"[asking the {flower._name.lower()} to grow and bloom]")
+    flower.grow()
+    flower.bloom()
+    flower.show()
+    display_plant_stats(flower)
     print()
 
     print("=== Tree")
-    oak = Tree("Oak", 200.0, 365, 5.0)
-    oak.show()
-    display_plant_stats(oak)
-    print("[asking the oak to produce shade]")
-    oak.produce_shade()
-    display_plant_stats(oak)
+    tree.show()
+    display_plant_stats(tree)
+    print(f"[asking the {tree._name.lower()} to produce shade]")
+    tree.produce_shade()
+    display_plant_stats(tree)
     print()
 
     print("=== Seed")
-    sunflower = Seed("Sunflower", 80.0, 45, "yellow")
-    sunflower.show()
-    print("[make sunflower grow, age and bloom]")
-    sunflower.grow()
-    sunflower.age()
-    sunflower.bloom()
-    sunflower.set_seeds(42)
-    sunflower.show()
-    display_plant_stats(sunflower)
+    seed.show()
+    print(f"[make {seed._name.lower()} grow, age and bloom]")
+    seed.grow()
+    seed.age()
+    seed.bloom()
+    seed.set_seeds(seed_count)
+    seed.show()
+    display_plant_stats(seed)
     print()
 
     print("=== Anonymous")
     unknown = Plant.anonymous()
     unknown.show()
     display_plant_stats(unknown)
+
+
+if __name__ == "__main__":
+    rose = Flower("Rose", 15.0, 10, "red")
+    oak = Tree("Oak", 200.0, 365, 5.0)
+    sunflower = Seed("Sunflower", 80.0, 45, "yellow")
+
+    ft_garden_analytics(30, 400, rose, oak, sunflower, 42)

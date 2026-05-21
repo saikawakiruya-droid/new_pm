@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+
+
 class Plant:
     def __init__(self) -> None:
         self.name: str = ""
@@ -18,22 +21,35 @@ class Plant:
         self.age_days += 1
 
 
-if __name__ == "__main__":
+def ft_plant_growth(plant: Plant) -> None:
+    """渡された `Plant` の 1 週間分の成長シミュレーションを表示する。
+
+    呼び出し側で生成・初期化済みの `Plant` を受け取り、初期高さを
+    記録した上で 7 日間ループで `grow()` / `age()` を呼び出して
+    状態を更新・表示する。最後に「今週の成長量」をまとめて出力する。
+    植物の名前や数値などの具体データは関数内に持たせず、`__main__`
+    側で組み立てて渡す構成。
+    """
     print("=== Garden Plant Growth ===")
 
+    initial_height: float = plant.height
+    plant.show()
+
+    for day in range(1, 8):
+        print(f"=== Day {day} ===")
+        plant.grow()
+        plant.age()
+        plant.show()
+
+    growth: float = round(plant.height - initial_height, 1)
+    print(f"Growth this week: {growth}cm")
+
+
+if __name__ == "__main__":
     rose = Plant()
     rose.name = "Rose"
     rose.height = 25.0
     rose.age_days = 30
+    rose.growth_rate = 0.8
 
-    initial_height: float = rose.height
-    rose.show()
-
-    for day in range(1, 8):
-        print(f"=== Day {day} ===")
-        rose.grow()
-        rose.age()
-        rose.show()
-
-    growth: float = round(rose.height - initial_height, 1)
-    print(f"Growth this week: {growth}cm")
+    ft_plant_growth(rose)

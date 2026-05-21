@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+
+
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name: str = name
@@ -110,29 +113,50 @@ class Vegetable(Plant):
         self._nutritional_value += 1
 
 
-if __name__ == "__main__":
+def ft_plant_types(
+    flower: Flower,
+    tree: Tree,
+    vegetable: Vegetable,
+    vegetable_age_days: int,
+) -> None:
+    """`Plant` を継承した 3 つの派生クラスのデモ。
+
+    呼び出し側から `Flower` / `Tree` / `Vegetable` の各インスタンスと、
+    野菜の経過日数を受け取り、それぞれの代表的な操作
+    （`bloom()` / `produce_shade()` / `grow()` & `age()`）を実行する。
+    具体データ（植物名・サイズ・色・収穫期・経過日数）は関数内に
+    持たず、テスト時に呼び出し側で差し替え可能。
+    """
     print("=== Garden Plant Types ===")
 
     print("=== Flower")
-    rose = Flower("Rose", 15.0, 10, "red")
-    rose.show()
-    print("[asking the rose to bloom]")
-    rose.bloom()
-    rose.show()
+    flower.show()
+    print(f"[asking the {flower._name.lower()} to bloom]")
+    flower.bloom()
+    flower.show()
     print()
 
     print("=== Tree")
-    oak = Tree("Oak", 200.0, 365, 5.0)
-    oak.show()
-    print("[asking the oak to produce shade]")
-    oak.produce_shade()
+    tree.show()
+    print(f"[asking the {tree._name.lower()} to produce shade]")
+    tree.produce_shade()
     print()
 
     print("=== Vegetable")
+    vegetable.show()
+    print(
+        f"[make {vegetable._name.lower()} grow and age "
+        f"for {vegetable_age_days} days]"
+    )
+    for _ in range(vegetable_age_days):
+        vegetable.grow()
+        vegetable.age()
+    vegetable.show()
+
+
+if __name__ == "__main__":
+    rose = Flower("Rose", 15.0, 10, "red")
+    oak = Tree("Oak", 200.0, 365, 5.0)
     tomato = Vegetable("Tomato", 5.0, 10, "April")
-    tomato.show()
-    print("[make tomato grow and age for 20 days]")
-    for _ in range(20):
-        tomato.grow()
-        tomato.age()
-    tomato.show()
+
+    ft_plant_types(rose, oak, tomato, 20)

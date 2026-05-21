@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+
+
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name: str = name
@@ -48,24 +51,42 @@ class Plant:
         self._age += 1
 
 
-if __name__ == "__main__":
+def ft_garden_security(
+    plant: Plant,
+    ok_height: float,
+    ok_age: int,
+    ng_height: float,
+    ng_age: int,
+) -> None:
+    """保護属性と getter/setter による負値バリデーションのデモ。
+
+    呼び出し側から `Plant` と、正常更新値（ok_height / ok_age）・
+    拒否させる値（ng_height / ng_age）を受け取り、setter で順に
+    正常更新 → 不正値拒否 → 現在状態表示の流れを実行する。
+    具体データは関数内に持たず、テスト時に呼び出し側で差し替え可能。
+    """
     print("=== Garden Security System ===")
-    rose = Plant("Rose", 15.0, 10)
     print("Plant created: ", end="")
-    rose.show()
+    plant.show()
     print()
 
-    if rose.set_height(25):
-        print(f"Height updated: {round(rose.get_height())}cm")
-    if rose.set_age(30):
-        print(f"Age updated: {rose.get_age()} days")
+    if plant.set_height(ok_height):
+        print(f"Height updated: {round(plant.get_height())}cm")
+    if plant.set_age(ok_age):
+        print(f"Age updated: {plant.get_age()} days")
     print()
 
-    if not rose.set_height(-5):
+    if not plant.set_height(ng_height):
         print("Height update rejected")
-    if not rose.set_age(-3):
+    if not plant.set_age(ng_age):
         print("Age update rejected")
     print()
 
     print("Current state: ", end="")
-    rose.show()
+    plant.show()
+
+
+if __name__ == "__main__":
+    rose = Plant("Rose", 15.0, 10)
+
+    ft_garden_security(rose, 25, 30, -5, -3)

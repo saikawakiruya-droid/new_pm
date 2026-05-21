@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+
+
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name: str = name
@@ -18,9 +21,21 @@ class Plant:
         self.age_days += 1
 
 
-if __name__ == "__main__":
-    print("=== Plant Factory Output ===")
+def ft_plant_factory(plants: list[Plant]) -> None:
+    """渡された `Plant` リストを `Created: <内容>` の形で順に表示する。
 
+    植物の具体データ（name / height / age）は呼び出し側で
+    `Plant(name, height, age)` として組み立てて渡す構成。
+    関数本体は "Created: " プレフィックス付きで `show()` を回すだけ。
+    `__init__` の引数受け取り・リスト反復の動作確認用。
+    """
+    print("=== Plant Factory Output ===")
+    for plant in plants:
+        print("Created: ", end="")
+        plant.show()
+
+
+if __name__ == "__main__":
     plants: list[Plant] = [
         Plant("Rose", 25.0, 30),
         Plant("Oak", 200.0, 365),
@@ -29,6 +44,4 @@ if __name__ == "__main__":
         Plant("Fern", 15.0, 120),
     ]
 
-    for plant in plants:
-        print("Created: ", end="")
-        plant.show()
+    ft_plant_factory(plants)
