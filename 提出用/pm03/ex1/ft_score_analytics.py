@@ -1,7 +1,15 @@
+#!/usr/bin/env python3
 import sys
 
 
-def main() -> None:
+def ft_score_analytics() -> None:
+    """CLI 引数のスコア列を集計して表示するアナリティクスデモ。
+
+    `sys.argv[1:]` を整数として解釈し、不正値はメッセージ付きで破棄。
+    有効値が 1 つ以上あれば合計・人数・平均・最高・最低・レンジを
+    出力する。スコア入力は CLI から取得するため関数内で `sys.argv`
+    を直接参照する設計。
+    """
     print("=== Player Score Analytics ===")
 
     scores: list[int] = []
@@ -35,4 +43,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ft_score_analytics()

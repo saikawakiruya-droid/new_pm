@@ -1,7 +1,15 @@
+#!/usr/bin/env python3
 import random
 
 
-def main(players: list[str]) -> None:
+def ft_data_alchemist(players: list[str]) -> None:
+    """リスト/辞書内包表記でプレイヤースコアを集計するアルケミデモ。
+
+    全名前を `capitalize()` した新リスト、元から先頭大文字のみを残した
+    リスト、ランダムスコアを割り振った dict、平均、平均超過者のみの
+    dict を順に出力する。プレイヤー名はテスト時に差し替え可能なよう
+    `__main__` 側で構築して渡す。
+    """
     print("=== Game Data Alchemist ===")
 
     print(f"\nInitial list of players: {players}")
@@ -31,7 +39,7 @@ def main(players: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main([
+    players: list[str] = [
         "Alice",
         "bob",
         "Charlie",
@@ -41,4 +49,6 @@ if __name__ == "__main__":
         "john",
         "kevin",
         "Liam",
-    ])
+    ]
+
+    ft_data_alchemist(players)

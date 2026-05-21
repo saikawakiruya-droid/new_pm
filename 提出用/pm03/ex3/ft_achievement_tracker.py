@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import random
 
 
@@ -20,15 +21,22 @@ ACHIEVEMENTS: list[str] = [
 
 
 def gen_player_achievements() -> set[str]:
+    """`ACHIEVEMENTS` から 5〜9 個をランダム抽出した set を返す。"""
     count: int = random.randint(5, 9)
     picks: list[str] = random.sample(ACHIEVEMENTS, count)
     return set(picks)
 
 
-def main() -> None:
+def ft_achievement_tracker(names: list[str]) -> None:
+    """各プレイヤーの実績集合を生成し、集合演算で集計表示する。
+
+    プレイヤー名のリストを受け取り、それぞれにランダムな実績集合を
+    付与した上で全体集合・共通集合・各プレイヤー固有集合・各プレイヤー
+    の未取得集合を順に出力する。プレイヤー名はテスト時に差し替え可能
+    なよう `__main__` 側で構築して渡す。
+    """
     print("=== Achievement Tracker System ===")
 
-    names: list[str] = ["Alice", "Bob", "Charlie", "Dylan"]
     players: dict[str, set[str]] = {
         name: gen_player_achievements() for name in names
     }
@@ -63,4 +71,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    names: list[str] = ["Alice", "Bob", "Charlie", "Dylan"]
+
+    ft_achievement_tracker(names)

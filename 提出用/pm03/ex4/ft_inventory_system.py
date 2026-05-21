@@ -1,7 +1,13 @@
+#!/usr/bin/env python3
 import sys
 
 
 def parse_inventory(args: list[str]) -> dict[str, int]:
+    """`<name>:<quantity>` 形式の文字列リストを dict に変換する。
+
+    形式違反・重複・整数化失敗はメッセージ付きで破棄。重複時は CLI 上
+    で先に出現したものを採用する。
+    """
     inventory: dict[str, int] = {}
     for arg in args:
         if ":" not in arg:
@@ -23,7 +29,14 @@ def parse_inventory(args: list[str]) -> dict[str, int]:
     return inventory
 
 
-def main() -> None:
+def ft_inventory_system() -> None:
+    """CLI 引数のアイテム列をパースして dict として集計表示する。
+
+    `sys.argv[1:]` を `parse_inventory()` に渡し、得られた dict に対して
+    アイテム一覧・合計数・各アイテムの割合・最多/最少アイテム・追加更新
+    後の状態を出力する。アイテム入力は CLI から取得するため関数内で
+    `sys.argv` を直接参照する設計。
+    """
     print("=== Inventory System Analysis ===")
 
     inventory: dict[str, int] = parse_inventory(sys.argv[1:])
@@ -58,4 +71,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ft_inventory_system()
