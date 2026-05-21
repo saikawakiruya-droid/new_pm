@@ -17,19 +17,25 @@ def secure_archive(
         return (False, str(e))
 
 
-def main() -> None:
+def main(
+    nonexistent_file: str,
+    inaccessible_file: str,
+    regular_file: str,
+    output_file: str,
+    fallback_content: str,
+) -> None:
     print("=== Cyber Archives Security ===")
 
     print("Using 'secure_archive' to read from a nonexistent file:")
-    print(secure_archive("/not/existing/file"))
+    print(secure_archive(nonexistent_file))
     print()
 
     print("Using 'secure_archive' to read from an inaccessible file:")
-    print(secure_archive("/etc/master.passwd"))
+    print(secure_archive(inaccessible_file))
     print()
 
     print("Using 'secure_archive' to read from a regular file:")
-    result: tuple[bool, str] = secure_archive("ancient_fragment.txt")
+    result: tuple[bool, str] = secure_archive(regular_file)
     print(result)
     print()
 
@@ -37,16 +43,22 @@ def main() -> None:
     if result[0]:
         print(
             secure_archive(
-                "new_archive.txt", action="write", content=result[1]
+                output_file, action="write", content=result[1]
             )
         )
     else:
         print(
             secure_archive(
-                "new_archive.txt", action="write", content="sample content"
+                output_file, action="write", content=fallback_content
             )
         )
 
 
 if __name__ == "__main__":
-    main()
+    main(
+        nonexistent_file="/not/existing/file",
+        inaccessible_file="/etc/master.passwd",
+        regular_file="ancient_fragment.txt",
+        output_file="new_archive.txt",
+        fallback_content="sample content",
+    )
