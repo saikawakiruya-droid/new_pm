@@ -8,25 +8,28 @@ CENTER: tuple[float, float, float] = (0.0, 0.0, 0.0)
 def get_player_pos() -> tuple[float, float, float]:
     """`x,y,z` 形式の標準入力を受け取り 3D 座標タプルを返す。
 
-    要素数や型が不正な場合は再入力を促す。値が float に変換できない
-    ときは原因を伴うメッセージを表示して再試行する。タプルは中間 list
-    を介さず `(x, y, z)` の名前付きローカルから直接構築する。
+    `str.split` の戻り値 (list) を中間変数に保持せず、3 つの名前
+    `xs, ys, zs` へタプルアンパックで受ける。要素数違反はアンパック
+    時の `ValueError` で検出し、float 変換失敗は原因値 `stripped` を
+    伴って報告する。戻り値は `(x, y, z)` の名前付きローカルから直接
+    構築するタプルで、内部的に list を経由しない。
     """
     while True:
         raw: str = input(
             "Enter new coordinates as floats in format 'x,y,z': "
         )
-        parts: list[str] = raw.split(",")
-        if len(parts) != 3:
+        try:
+            xs, ys, zs = raw.split(",")
+        except ValueError:
             print("Invalid syntax")
             continue
         stripped: str = ""
         try:
-            stripped = parts[0].strip()
+            stripped = xs.strip()
             x: float = float(stripped)
-            stripped = parts[1].strip()
+            stripped = ys.strip()
             y: float = float(stripped)
-            stripped = parts[2].strip()
+            stripped = zs.strip()
             z: float = float(stripped)
         except ValueError as e:
             print(f"Error on parameter '{stripped}': {e}")
