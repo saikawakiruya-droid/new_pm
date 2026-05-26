@@ -21,20 +21,11 @@ ACHIEVEMENTS: list[str] = [
 
 
 def gen_player_achievements() -> set[str]:
-    """`ACHIEVEMENTS` から 5〜9 個をランダム抽出した set を返す。"""
     count: int = random.randint(5, 9)
     return set(random.sample(ACHIEVEMENTS, count))
 
 
 def ft_achievement_tracker(names: list[str]) -> None:
-    """各プレイヤーの実績集合を生成し、集合演算で集計表示する。
-
-    プレイヤー名 list `names` と同じ index に対応する実績 set list
-    `sets` の並列 2 list で player → set の関連を表現する。dict は
-    使わない（Authorized は set 系のみで、dict は ex4 のテーマなので
-    ここで先取りしない）。両方の値が必要な走査では while + index を、
-    set 値のみで足りる走査では `for s in sets:` を使い分ける。
-    """
     print("=== Achievement Tracker System ===")
 
     sets: list[set[str]] = [gen_player_achievements() for _ in names]

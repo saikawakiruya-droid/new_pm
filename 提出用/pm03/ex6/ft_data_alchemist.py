@@ -3,13 +3,6 @@ import random
 
 
 def ft_data_alchemist(players: list[str]) -> None:
-    """リスト/辞書内包表記でプレイヤースコアを集計するアルケミデモ。
-
-    全名前を `capitalize()` した新リスト、元から先頭大文字のみを残した
-    リスト、ランダムスコアを割り振った dict、平均、平均超過者のみの
-    dict を順に出力する。プレイヤー名はテスト時に差し替え可能なよう
-    `__main__` 側で構築して渡す。
-    """
     print("=== Game Data Alchemist ===")
 
     print(f"\nInitial list of players: {players}")
