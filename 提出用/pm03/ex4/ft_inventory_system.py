@@ -10,10 +10,18 @@ def parse_inventory(args: list[str]) -> dict[str, int]:
     """
     inventory: dict[str, int] = {}
     for arg in args:
-        if ":" not in arg:
+        colon: int = -1
+        i: int = 0
+        while i < len(arg):
+            if arg[i] == ":":
+                colon = i
+                break
+            i += 1
+        if colon < 0:
             print(f"Error - invalid parameter '{arg}'")
             continue
-        name, _, quantity_str = arg.partition(":")
+        name: str = arg[:colon]
+        quantity_str: str = arg[colon + 1:]
         if not name or not quantity_str:
             print(f"Error - invalid parameter '{arg}'")
             continue
@@ -51,18 +59,20 @@ def ft_inventory_system() -> None:
     total: int = sum(inventory.values())
     print(f"Total quantity of the {len(items)} items: {total}")
 
-    for name, quantity in inventory.items():
+    for name in inventory.keys():
+        quantity: int = inventory[name]
         percent: float = round(quantity / total * 100, 1)
         print(f"Item {name} represents {percent}%")
 
     max_value: int = max(inventory.values())
     min_value: int = min(inventory.values())
-    most: str = next(
-        name for name, q in inventory.items() if q == max_value
-    )
-    least: str = next(
-        name for name, q in inventory.items() if q == min_value
-    )
+    most: str = ""
+    least: str = ""
+    for name in inventory.keys():
+        if not most and inventory[name] == max_value:
+            most = name
+        if not least and inventory[name] == min_value:
+            least = name
     print(f"Item most abundant: {most} with quantity {max_value}")
     print(f"Item least abundant: {least} with quantity {min_value}")
 
