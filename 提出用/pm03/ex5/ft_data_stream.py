@@ -15,10 +15,11 @@ def gen_event(
 def consume_event(
     events: list[tuple[str, str]],
 ) -> typing.Generator[tuple[str, str], None, None]:
-    """渡されたイベントリストからランダムに 1 件ずつ pop して yield する。"""
+    """渡されたイベントリストからランダムに 1 件選び、リストから削除して yield する。"""
     while events:
         index: int = random.randint(0, len(events) - 1)
-        event: tuple[str, str] = events.pop(index)
+        event: tuple[str, str] = events[index]
+        del events[index]
         yield event
 
 
