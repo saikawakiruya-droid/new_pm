@@ -38,6 +38,15 @@ def ft_inventory_system() -> None:
     print(f"Got inventory: {inventory}")
 
     if not inventory:
+        print("Error - inventory is empty")
+        print(
+            f"Usage: python3 {sys.argv[0]} "
+            "<item_name>:<quantity> [<item_name>:<quantity> ...]"
+        )
+        print(
+            f"Example: python3 {sys.argv[0]} "
+            "sword:1 potion:5 shield:2"
+        )
         return
 
     items: list[str] = list(inventory.keys())

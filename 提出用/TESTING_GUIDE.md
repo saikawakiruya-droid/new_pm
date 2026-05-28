@@ -598,6 +598,18 @@ Item most abundant: potion with quantity 5
 Item least abundant: sword with quantity 1
 Updated inventory: {'sword': 1, 'potion': 5, 'shield': 2, 'armor': 3, 'helmet': 1, 'magic_item': 1}
 ```
+有効アイテムが 1 つも追加されなかった場合（引数なし・全引数が不正）:
+```bash
+python3 ft_inventory_system.py
+```
+**期待出力**:
+```
+=== Inventory System Analysis ===
+Got inventory: {}
+Error - inventory is empty
+Usage: python3 ft_inventory_system.py <item_name>:<quantity> [<item_name>:<quantity> ...]
+Example: python3 ft_inventory_system.py sword:1 potion:5 shield:2
+```
 `<item>:<quantity>` 形式。不正・重複は破棄。同値時はコマンドラインで先のものを採用。
 **学ぶこと**: dict、`dict.keys()`/`values()`/`update()`、割合計算
 
