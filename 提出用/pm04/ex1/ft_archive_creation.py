@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
+import io
 import sys
-import typing
 
 
 def ft_archive_creation() -> None:
@@ -19,20 +19,20 @@ def ft_archive_creation() -> None:
     print("=== Cyber Archives Recovery & Preservation ===")
     print(f"Accessing file '{filename}'")
 
+    f: io.TextIOWrapper | None = None
     try:
-        f: typing.IO = open(filename, "r")
-    except OSError as e:
-        print(f"Error opening file '{filename}': {e}")
-        return
-
-    try:
+        f = open(filename, "r")
         content: str = f.read()
         print("---")
         print(content, end="" if content.endswith("\n") else "\n")
         print("---")
+    except OSError as e:
+        print(f"Error opening file '{filename}': {e}")
+        return
     finally:
-        f.close()
-        print(f"File '{filename}' closed.")
+        if f is not None:
+            f.close()
+            print(f"File '{filename}' closed.")
 
     print()
     print("Transform data:")
@@ -48,18 +48,17 @@ def ft_archive_creation() -> None:
         return
 
     print(f"Saving data to '{new_name}'")
+    out: io.TextIOWrapper | None = None
     try:
-        out: typing.IO = open(new_name, "w")
+        out = open(new_name, "w")
+        out.write(transformed)
+        print(f"Data saved in file '{new_name}'.")
     except OSError as e:
         print(f"Error opening file '{new_name}': {e}")
         print("Data not saved.")
-        return
-
-    try:
-        out.write(transformed)
-        print(f"Data saved in file '{new_name}'.")
     finally:
-        out.close()
+        if out is not None:
+            out.close()
 
 
 if __name__ == "__main__":
