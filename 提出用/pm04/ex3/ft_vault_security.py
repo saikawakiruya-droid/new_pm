@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import io
 
 
 def secure_archive(
@@ -12,6 +13,7 @@ def secure_archive(
     成功メッセージを返す。失敗時は例外を捕捉し `(False, エラーメッセージ)`
     にラップして返す。
     """
+    f: io.TextIOWrapper
     try:
         if action == "read":
             with open(filename, "r") as f:
