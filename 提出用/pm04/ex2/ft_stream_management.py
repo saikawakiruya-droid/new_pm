@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
+import io
 import sys
-import typing
 
 
 def ft_stream_management() -> None:
@@ -19,22 +19,22 @@ def ft_stream_management() -> None:
     sys.stdout.write("=== Cyber Archives Recovery & Preservation ===\n")
     sys.stdout.write(f"Accessing file '{filename}'\n")
 
+    f: io.TextIOWrapper | None = None
     try:
-        f: typing.IO = open(filename, "r")
-    except OSError as e:
-        sys.stderr.write(f"[STDERR] Error opening file '{filename}': {e}\n")
-        return
-
-    try:
+        f = open(filename, "r")
         content: str = f.read()
         sys.stdout.write("---\n")
         sys.stdout.write(content)
         if not content.endswith("\n"):
             sys.stdout.write("\n")
         sys.stdout.write("---\n")
+    except OSError as e:
+        sys.stderr.write(f"[STDERR] Error opening file '{filename}': {e}\n")
+        return
     finally:
-        f.close()
-        sys.stdout.write(f"File '{filename}' closed.\n")
+        if f is not None:
+            f.close()
+            sys.stdout.write(f"File '{filename}' closed.\n")
 
     sys.stdout.write("\nTransform data:\n")
     lines: list[str] = content.splitlines()
@@ -52,18 +52,17 @@ def ft_stream_management() -> None:
         return
 
     sys.stdout.write(f"Saving data to '{new_name}'\n")
+    out: io.TextIOWrapper | None = None
     try:
-        out: typing.IO = open(new_name, "w")
+        out = open(new_name, "w")
+        out.write(transformed)
+        sys.stdout.write(f"Data saved in file '{new_name}'.\n")
     except OSError as e:
         sys.stderr.write(f"[STDERR] Error opening file '{new_name}': {e}\n")
         sys.stdout.write("Data not saved.\n")
-        return
-
-    try:
-        out.write(transformed)
-        sys.stdout.write(f"Data saved in file '{new_name}'.\n")
     finally:
-        out.close()
+        if out is not None:
+            out.close()
 
 
 if __name__ == "__main__":
