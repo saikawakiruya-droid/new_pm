@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-import io
 import sys
+import typing
 
 
 def ft_archive_creation() -> None:
@@ -19,7 +19,7 @@ def ft_archive_creation() -> None:
     print("=== Cyber Archives Recovery & Preservation ===")
     print(f"Accessing file '{filename}'")
 
-    f: io.TextIOWrapper | None = None
+    f: typing.IO[str] | None = None
     try:
         f = open(filename, "r")
         content: str = f.read()
@@ -48,7 +48,7 @@ def ft_archive_creation() -> None:
         return
 
     print(f"Saving data to '{new_name}'")
-    out: io.TextIOWrapper | None = None
+    out: typing.IO[str] | None = None
     try:
         out = open(new_name, "w")
         out.write(transformed)

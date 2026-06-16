@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import io
+import typing
 
 
 def ft_close_check(filename: str) -> None:
@@ -12,7 +12,7 @@ def ft_close_check(filename: str) -> None:
     print("=== Close Verification ===")
     print(f"Accessing file '{filename}'")
 
-    f: io.TextIOWrapper | None = None
+    f: typing.IO[str] | None = None
     try:
         f = open(filename, "r")
         print(f"[check] after open  : f.closed = {f.closed}")

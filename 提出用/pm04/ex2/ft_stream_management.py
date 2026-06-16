@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-import io
 import sys
+import typing
 
 
 def ft_stream_management() -> None:
@@ -19,7 +19,7 @@ def ft_stream_management() -> None:
     sys.stdout.write("=== Cyber Archives Recovery & Preservation ===\n")
     sys.stdout.write(f"Accessing file '{filename}'\n")
 
-    f: io.TextIOWrapper | None = None
+    f: typing.IO[str] | None = None
     try:
         f = open(filename, "r")
         content: str = f.read()
@@ -52,7 +52,7 @@ def ft_stream_management() -> None:
         return
 
     sys.stdout.write(f"Saving data to '{new_name}'\n")
-    out: io.TextIOWrapper | None = None
+    out: typing.IO[str] | None = None
     try:
         out = open(new_name, "w")
         out.write(transformed)

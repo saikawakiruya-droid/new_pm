@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-import io
 import sys
+import typing
 
 
 def ft_ancient_text() -> None:
@@ -19,7 +19,7 @@ def ft_ancient_text() -> None:
     print("=== Cyber Archives Recovery ===")
     print(f"Accessing file '{filename}'")
 
-    f: io.TextIOWrapper | None = None
+    f: typing.IO[str] | None = None
     try:
         f = open(filename, "r")
         content: str = f.read()
